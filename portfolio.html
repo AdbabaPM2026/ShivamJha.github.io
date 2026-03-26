@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Performance Marketer | Lead Generation Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --card: #16161f;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --text: #f0ece0;
+    --muted: #7a7a8a;
+    --border: rgba(201,168,76,0.18);
+    --glow: rgba(201,168,76,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 6vw 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 8vw, 110px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -2px;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: clamp(15px, 1.8vw, 18px);
+    color: var(--muted);
+    max-width: 540px;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-cta {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: #0a0a0f;
+    padding: 14px 32px;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px 32px;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); transform: translateY(-2px); }
+
+  /* METRICS BAR */
+  .metrics {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 6vw;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .metric {
+    flex: 1;
+    min-width: 160px;
+    padding: 20px 32px;
+    border-right: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.7s forwards;
+  }
+  .metric:last-child { border-right: none; }
+  .metric:nth-child(1) { animation-delay: 0.1s; }
+  .metric:nth-child(2) { animation-delay: 0.2s; }
+  .metric:nth-child(3) { animation-delay: 0.3s; }
+  .metric:nth-child(4) { animation-delay: 0.4s; }
+
+  .metric-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .metric-label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 6vw; }
+
+  .section-tag {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4vw, 54px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 520px;
+    font-weight: 300;
+    margin-bottom: 60px;
+  }
+
+  /* CASE STUDIES */
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .case-card {
+    background: var(--card);
+    padding: 44px 40px;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .case-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .case-card:hover { background: #1c1c28; }
+  .case-card:hover::before { transform: scaleX(1); }
+
+  .case-sector {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(201,168,76,0.1);
+    padding: 5px 12px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  .case-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+
+  .case-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+
+  .case-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .stat-box {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+    border-radius: 2px;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-name {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .case-tools {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+
+  .tool-tag {
+    font-size: 11px;
+    color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 4px 10px;
+    border-radius: 2px;
+    font-weight: 400;
+  }
+
+  /* SERVICES */
+  .services { background: var(--surface); }
+
+  .services-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 0;
+  }
+
+  .service-item {
+    background: var(--card);
+    padding: 36px 32px;
+    transition: background 0.3s;
+  }
+  .service-item:hover { background: #1c1c28; }
+
+  .service-icon { font-size: 28px; margin-bottom: 18px; }
+
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .service-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* TOOLS */
+  .tools-section { padding: 80px 6vw; }
+
+  .tools-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+  }
+
+  .tool-badge {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 10px 20px;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .tool-badge:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* CTA */
+  .cta-section {
+    background: linear-gradient(135deg, #0f0f18 0%, #191920 100%);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 120px 6vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px; height: 400px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 5vw, 62px);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .cta-section h2 em { font-style: italic; color: var(--gold); }
+
+  .cta-section p {
+    color: var(--muted);
+    font-size: 17px;
+    font-weight: 300;
+    margin-bottom: 48px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .cta-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 32px 6vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  footer span { font-size: 13px; color: var(--muted); font-weight: 300; }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6vw;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(10,10,15,0.7);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* DIVIDER */
+  .divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 24px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .metrics { flex-direction: column; }
+    .metric { border-right: none; border-bottom: 1px solid var(--border); }
+    .metric:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Arjun<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-label">Performance Marketing · Lead Generation · India</p>
+  <h1>I Don't Run Ads.<br/>I Build <em>Revenue</em><br/>Pipelines.</h1>
+  <p class="hero-sub">
+    Specialist in high-intent lead generation for Education, Real Estate & E-commerce — using paid media that converts, not just clicks.
+  </p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">Book a Free Audit</a>
+    <a href="#work" class="btn-ghost">See My Work</a>
+  </div>
+</section>
+
+<!-- METRICS BAR -->
+<div class="metrics">
+  <div class="metric">
+    <div class="metric-value">₹4Cr+</div>
+    <div class="metric-label">Ad Spend Managed</div>
+  </div>
+  <div class="metric">
+    <div class="metric-value">3</div>
+    <div class="metric-label">High-demand Sectors</div>
+  </div>
+  <div class="metric">
+    <div class="metric-value">68%</div>
+    <div class="metric-label">Avg. CPL Reduction</div>
+  </div>
+  <div class="metric">
+    <div class="metric-value">4.6×</div>
+    <div class="metric-label">Average ROAS</div>
+  </div>
+</div>
+
+<!-- CASE STUDIES -->
+<section id="work">
+  <p class="section-tag reveal">Selected Work</p>
+  <div class="divider"></div>
+  <h2 class="section-title reveal">Campaigns That<br/>Moved the Needle</h2>
+  <p class="section-desc reveal">Real results from anonymized campaigns across three sectors. Numbers speak louder than pitches.</p>
+
+  <div class="cases-grid">
+
+    <!-- EDUCATION -->
+    <div class="case-card reveal">
+      <span class="case-sector">📚 Education</span>
+      <h3 class="case-title">Ed-Tech Startup — Admission Lead Gen</h3>
+      <p class="case-desc">A growing online coaching brand was burning budget on broad campaigns with no funnel structure. CPLs were high, conversion rates low.</p>
+      <div class="case-stats">
+        <div class="stat-box">
+          <div class="stat-num">₹280</div>
+          <div class="stat-name">Final CPL</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">73%↓</div>
+          <div class="stat-name">CPL Reduction</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">210%</div>
+          <div class="stat-name">Lead Volume Lift</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">42%</div>
+          <div class="stat-name">Lead-to-Enroll Rate</div>
+        </div>
+      </div>
+      <div class="case-tools">
+        <span class="tool-tag">Meta Ads</span>
+        <span class="tool-tag">Google Search</span>
+        <span class="tool-tag">Landing Page A/B</span>
+        <span class="tool-tag">WhatsApp Funnel</span>
+      </div>
+    </div>
+
+    <!-- REAL ESTATE -->
+    <div class="case-card reveal">
+      <span class="case-sector">🏠 Real Estate</span>
+      <h3 class="case-title">Residential Developer — Pre-launch Leads</h3>
+      <p class="case-desc">A Tier-2 city builder needed high-quality site visit requests for a new township project before official launch.</p>
+      <div class="case-stats">
+        <div class="stat-box">
+          <div class="stat-num">₹620</div>
+          <div class="stat-name">Cost per Site Visit</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">3.1×</div>
+          <div class="stat-name">ROAS</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">400+</div>
+          <div class="stat-name">Qualified Leads / Month</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">28%</div>
+          <div class="stat-name">Lead-to-Visit Rate</div>
+        </div>
+      </div>
+      <div class="case-tools">
+        <span class="tool-tag">Meta Ads</span>
+        <span class="tool-tag">Google Display</span>
+        <span class="tool-tag">Hyperlocal Targeting</span>
+        <span class="tool-tag">CRM Integration</span>
+      </div>
+    </div>
+
+    <!-- E-COMMERCE -->
+    <div class="case-card reveal">
+      <span class="case-sector">🛒 E-commerce</span>
+      <h3 class="case-title">D2C Health Brand — ROAS Scaling</h3>
+      <p class="case-desc">A health supplement brand with good organic traction couldn't make paid media profitable. Multiple agencies had tried and failed.</p>
+      <div class="case-stats">
+        <div class="stat-box">
+          <div class="stat-num">5.8×</div>
+          <div class="stat-name">Peak ROAS</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">₹1.8L</div>
+          <div class="stat-name">Monthly Revenue Added</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">44%↓</div>
+          <div class="stat-name">CAC Reduction</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">3.2×</div>
+          <div class="stat-name">Returning Customer Rate</div>
+        </div>
+      </div>
+      <div class="case-tools">
+        <span class="tool-tag">Meta Ads</span>
+        <span class="tool-tag">Google Shopping</span>
+        <span class="tool-tag">Retargeting</span>
+        <span class="tool-tag">Klaviyo</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <p class="section-tag reveal">What I Offer</p>
+  <div class="divider"></div>
+  <h2 class="section-title reveal">Services Built Around<br/><em>One Goal: Leads</em></h2>
+  <p class="section-desc reveal">No vanity metrics. Every service is structured to drive pipeline revenue for your business.</p>
+  <div class="services-list">
+    <div class="service-item reveal">
+      <div class="service-icon">🎯</div>
+      <div class="service-name">Paid Media Strategy</div>
+      <p class="service-desc">Full-funnel campaign architecture on Meta & Google, designed for maximum qualified lead volume at the lowest CPL.</p>
+    </div>
+    <div class="service-item reveal">
+      <div class="service-icon">🔁</div>
+      <div class="service-name">Funnel & Landing Page Optimization</div>
+      <p class="service-desc">From ad click to lead form — I optimize every touchpoint with A/B testing, copy, and UX improvements.</p>
+    </div>
+    <div class="service-item reveal">
+      <div class="service-icon">📊</div>
+      <div class="service-name">Campaign Audit & Takeover</div>
+      <p class="service-desc">If your existing campaigns aren't performing, I diagnose the exact problem and rebuild with a clear, data-backed roadmap.</p>
+    </div>
+    <div class="service-item reveal">
+      <div class="service-icon">📈</div>
+      <div class="service-name">Monthly Retainer Management</div>
+      <p class="service-desc">Ongoing management with weekly reporting, budget optimization, and direct access — no junior handoffs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools-section" id="tools">
+  <p class="section-tag reveal">Tech Stack</p>
+  <div class="divider"></div>
+  <h2 class="section-title reveal">Tools I Work With</h2>
+  <div class="tools-grid reveal">
+    <span class="tool-badge">Meta Ads Manager</span>
+    <span class="tool-badge">Google Ads</span>
+    <span class="tool-badge">Google Analytics 4</span>
+    <span class="tool-badge">Google Tag Manager</span>
+    <span class="tool-badge">Looker Studio</span>
+    <span class="tool-badge">Meta Pixel</span>
+    <span class="tool-badge">Hotjar</span>
+    <span class="tool-badge">HubSpot CRM</span>
+    <span class="tool-badge">LeadSquared</span>
+    <span class="tool-badge">Klaviyo</span>
+    <span class="tool-badge">Unbounce</span>
+    <span class="tool-badge">Zapier</span>
+    <span class="tool-badge">Canva / Figma (Ad Creatives)</span>
+    <span class="tool-badge">WhatsApp Business API</span>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2>Ready to <em>Cut Your CPL</em><br/>in Half?</h2>
+  <p>Let's start with a free 30-minute audit of your current campaigns. No obligation — just honest insights.</p>
+  <div class="cta-actions">
+    <a href="https://wa.me/919999999999" class="btn-primary">💬 WhatsApp Me</a>
+    <a href="mailto:hello@yourname.com" class="btn-ghost">✉️ Send an Email</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Arjun.</span>
+  <span>Performance Marketer · India</span>
+  <span>© 2026 · All results are from real campaigns</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Animated counter
+  function animateCounter(el, target, prefix='', suffix='') {
+    let start = 0;
+    const isDecimal = target.toString().includes('.');
+    const num = parseFloat(target);
+    const duration = 1400;
+    const step = 16;
+    const increment = num / (duration / step);
+    const timer = setInterval(() => {
+      start += increment;
+      if (start >= num) {
+        start = num;
+        clearInterval(timer);
+      }
+      el.textContent = prefix + (isDecimal ? start.toFixed(1) : Math.floor(start)) + suffix;
+    }, step);
+  }
+
+  const metricObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        metricObserver.unobserve(e.target);
+        const val = e.target.dataset.val;
+        const pre = e.target.dataset.pre || '';
+        const suf = e.target.dataset.suf || '';
+        animateCounter(e.target, val, pre, suf);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  // Set data attributes for counters
+  const counters = [
+    { el: document.querySelectorAll('.metric-value')[0], val: 4, pre: '₹', suf: 'Cr+' },
+    { el: document.querySelectorAll('.metric-value')[1], val: 3, pre: '', suf: '' },
+    { el: document.querySelectorAll('.metric-value')[2], val: 68, pre: '', suf: '%' },
+    { el: document.querySelectorAll('.metric-value')[3], val: 4.6, pre: '', suf: '×' },
+  ];
+  counters.forEach(c => {
+    c.el.dataset.val = c.val;
+    c.el.dataset.pre = c.pre;
+    c.el.dataset.suf = c.suf;
+    c.el.textContent = c.pre + '0' + c.suf;
+    metricObserver.observe(c.el);
+  });
+</script>
+</body>
+</html>
